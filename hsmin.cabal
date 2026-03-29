@@ -7,11 +7,26 @@ author:             Jappie Klooster
 maintainer:         jappieklooster@hotmail.com
 build-type:         Simple
 synopsis:           Haskell source code minifier for LLM token reduction
+description:
+    A Haskell source code minifier that uses ghc-lib-parser to parse
+    Haskell source and produce a compact output with comments and
+    whitespace stripped, layout converted to explicit brace syntax,
+    and other size reductions. Useful for reducing LLM token usage
+    when including Haskell source in prompts.
+category:           Development
+
+source-repository head
+    type:     git
+    location: https://github.com/jappeace-sloth/haskell-minifier.git
+
+flag werror
+    description: Enable -Werror during development
+    manual:      True
+    default:     False
 
 common warnings
     ghc-options:
       -Wall
-      -Werror
       -Wincomplete-uni-patterns
       -Wincomplete-record-updates
       -Widentities
@@ -21,6 +36,9 @@ common warnings
       -Wpartial-fields
       -Wunused-packages
       -fno-omit-yields
+
+    if flag(werror)
+      ghc-options: -Werror
 
     default-extensions:
       EmptyCase

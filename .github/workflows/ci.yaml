@@ -31,7 +31,7 @@ jobs:
         signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
     - run: nix-build
     - run: nix-shell --run "echo OK"
-    - run: nix-shell --run "cabal build"
+    - run: nix-shell --run "cabal build -fwerror"
 
   cabal:
     runs-on: ${{ matrix.os }}
@@ -63,9 +63,9 @@ jobs:
     - name: Cabal update
       run: cabal update
     - name: Build using cabal
-      run: cabal build all
+      run: cabal build all -fwerror
     - name: Test
-      run: cabal test all
+      run: cabal test all -fwerror
     - name: Cancel workflow on failure
       if: failure()
       continue-on-error: true
